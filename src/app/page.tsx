@@ -66,10 +66,12 @@ export default function HomePage() {
 
         <div className="hero__midia">
           <img
-            src="/images/hero-frascos.svg"
-            alt="Frascos de perfume sobre pedra clara"
-            width={720}
-            height={900}
+            src="/images/hero-frascos.jpg"
+            alt="Frascos de perfume sobre pedra clara com flores secas"
+            width={1400}
+            height={1750}
+            fetchPriority="high"
+            decoding="async"
             className="hero__imagem"
           />
         </div>
@@ -143,10 +145,12 @@ export default function HomePage() {
 
         <div className="essencia__midia">
           <img
-            src="/images/nossa-essencia.svg"
-            alt="Frasco de perfume sobre pedra com flores secas e tecido em tons quentes"
-            width={720}
-            height={900}
+            src="/images/nossa-essencia.jpg"
+            alt="Frasco de perfume entre flores secas e tecido em tons claros"
+            width={1200}
+            height={1799}
+            loading="lazy"
+            decoding="async"
             className="essencia__imagem"
           />
         </div>

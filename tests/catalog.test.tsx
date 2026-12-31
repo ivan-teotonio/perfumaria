@@ -71,9 +71,8 @@ describe('catálogo de perfumes', () => {
         ),
       ).toBeInTheDocument();
 
-      expect(
-        within(card).getByRole('img', { name: `Imagem provisória de ${perfume.nome}` }),
-      ).toBeInTheDocument();
+      const imagem = within(card).getByRole('img', { name: perfume.nome });
+      expect(imagem).toHaveAttribute('src', `/images/perfumes/${perfume.id}.jpg`);
 
       expect(within(card).getByText(perfume.notas.saida)).toBeInTheDocument();
       expect(within(card).getByText(perfume.notas.corpo)).toBeInTheDocument();

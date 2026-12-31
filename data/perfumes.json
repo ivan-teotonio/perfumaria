@@ -14,7 +14,7 @@
     "volume": "100 ml",
     "preco": 189.9,
     "maisVendido": true,
-    "imagem": null
+    "imagem": "/images/perfumes/brisa-citrica.jpg"
   },
   {
     "id": "jardim-de-maio",
@@ -31,7 +31,7 @@
     "volume": "100 ml",
     "preco": 219.9,
     "maisVendido": true,
-    "imagem": null
+    "imagem": "/images/perfumes/jardim-de-maio.jpg"
   },
   {
     "id": "madeira-serena",
@@ -48,7 +48,7 @@
     "volume": "100 ml",
     "preco": 249.9,
     "maisVendido": false,
-    "imagem": null
+    "imagem": "/images/perfumes/madeira-serena.jpg"
   },
   {
     "id": "noite-ambar",
@@ -65,7 +65,7 @@
     "volume": "100 ml",
     "preco": 329.9,
     "maisVendido": true,
-    "imagem": null
+    "imagem": "/images/perfumes/noite-ambar.jpg"
   },
   {
     "id": "doce-encanto",
@@ -82,7 +82,7 @@
     "volume": "100 ml",
     "preco": 279.9,
     "maisVendido": true,
-    "imagem": null
+    "imagem": "/images/perfumes/doce-encanto.jpg"
   },
   {
     "id": "mare-alta",
@@ -99,6 +99,6 @@
     "volume": "100 ml",
     "preco": 199.9,
     "maisVendido": false,
-    "imagem": null
+    "imagem": "/images/perfumes/mare-alta.jpg"
   }
 ]

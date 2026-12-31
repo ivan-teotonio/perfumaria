@@ -40,7 +40,7 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
 
   return (
     <article className="product">
-      <Link href="/" className="product__voltar">
+      <Link href="/catalogo" className="product__voltar">
         ← Voltar ao catálogo
       </Link>
 

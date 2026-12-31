@@ -27,8 +27,10 @@ describe('home redesenhada', () => {
     expect(botao).toHaveAttribute('href', '/teste-de-indicacao');
     expect(botao).toHaveClass('hero__botao');
 
-    const imagem = screen.getByRole('img', { name: 'Frascos de perfume sobre pedra clara' });
-    expect(imagem).toHaveAttribute('src', '/images/hero-frascos.svg');
+    const imagem = screen.getByRole('img', {
+      name: 'Frascos de perfume sobre pedra clara com flores secas',
+    });
+    expect(imagem).toHaveAttribute('src', '/images/hero-frascos.jpg');
   });
 
   it('exibe a faixa com 4 diferenciais confirmados pelo PRD', () => {
@@ -56,9 +58,8 @@ describe('home redesenhada', () => {
     destaques.forEach((perfume, indice) => {
       const card = cards[indice];
 
-      expect(
-        within(card).getByRole('img', { name: `Imagem provisória de ${perfume.nome}` }),
-      ).toBeInTheDocument();
+      const imagem = within(card).getByRole('img', { name: perfume.nome });
+      expect(imagem).toHaveAttribute('src', `/images/perfumes/${perfume.id}.jpg`);
       expect(
         within(card).getByRole('heading', { name: perfume.nome }),
       ).toBeInTheDocument();
@@ -91,9 +92,9 @@ describe('home redesenhada', () => {
     ).toBeInTheDocument();
     expect(
       within(conteudo).getByRole('img', {
-        name: 'Frasco de perfume sobre pedra com flores secas e tecido em tons quentes',
+        name: 'Frasco de perfume entre flores secas e tecido em tons claros',
       }),
-    ).toHaveAttribute('src', '/images/nossa-essencia.svg');
+    ).toHaveAttribute('src', '/images/nossa-essencia.jpg');
     expect(within(conteudo).getByText(/escolher um perfume pede calma/i)).toBeInTheDocument();
   });
 

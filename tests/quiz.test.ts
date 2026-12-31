@@ -58,9 +58,8 @@ describe('Quiz de recomendação', () => {
     responder('Frutas cítricas');
 
     expect(screen.getByText('Nossa indicação para você')).toBeInTheDocument();
-    expect(
-      screen.getByRole('img', { name: 'Imagem provisória de Brisa Cítrica' }),
-    ).toBeInTheDocument();
+    const imagem = screen.getByRole('img', { name: 'Brisa Cítrica' });
+    expect(imagem).toHaveAttribute('src', '/images/perfumes/brisa-citrica.jpg');
     expect(screen.getByRole('heading', { name: 'Brisa Cítrica' })).toBeInTheDocument();
     expect(
       screen.getByText(

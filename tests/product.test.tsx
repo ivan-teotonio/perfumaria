@@ -58,15 +58,14 @@ describe('página do perfume', () => {
     expect(generateStaticParams()).toEqual(perfumes.map((perfume) => ({ id: perfume.id })));
   });
 
-  it('mostra nome, descrição, notas olfativas e imagem provisória', async () => {
+  it('mostra nome, descrição, notas olfativas e foto do perfume', async () => {
     const perfume = perfumes[2];
     await renderProduct(perfume.id);
 
     expect(screen.getByRole('heading', { level: 1, name: perfume.nome })).toBeInTheDocument();
     expect(screen.getByText(perfume.descricao)).toBeInTheDocument();
-    expect(
-      screen.getByRole('img', { name: `Imagem provisória de ${perfume.nome}` }),
-    ).toBeInTheDocument();
+    const imagem = screen.getByRole('img', { name: perfume.nome });
+    expect(imagem).toHaveAttribute('src', `/images/perfumes/${perfume.id}.jpg`);
 
     const notas = screen.getByRole('region', { name: 'Notas olfativas' });
     expect(within(notas).getByText(perfume.notas.saida)).toBeInTheDocument();
@@ -92,7 +91,10 @@ describe('página do perfume', () => {
   it('oferece link de volta para o catálogo', async () => {
     await renderProduct(perfumes[0].id);
 
-    expect(screen.getByRole('link', { name: /voltar ao catálogo/i })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /voltar ao catálogo/i })).toHaveAttribute(
+      'href',
+      '/catalogo',
+    );
   });
 
   it('mostra aviso quando o número do WhatsApp não está configurado', async () => {

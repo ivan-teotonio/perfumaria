@@ -29,7 +29,14 @@ describe('dados do Nível 1', () => {
       expect(INTENSIDADES).toContain(perfume.intensidade);
       expect(typeof perfume.descricao).toBe('string');
       expect(typeof perfume.volume).toBe('string');
-      expect(perfume.imagem).toBeNull();
+      expect(typeof perfume.preco).toBe('number');
+      expect(perfume.preco).toBeGreaterThan(0);
+      expect(typeof perfume.maisVendido).toBe('boolean');
+      expect(typeof perfume.imagem).toBe('string');
+      expect(perfume.imagem).toMatch(new RegExp(`^/images/perfumes/${perfume.id}\\.jpg$`));
+      expect(
+        existsSync(resolve(raiz, 'public', perfume.imagem.replace(/^\//, ''))),
+      ).toBe(true);
       expect(typeof perfume.notas.saida).toBe('string');
       expect(typeof perfume.notas.corpo).toBe('string');
       expect(typeof perfume.notas.fundo).toBe('string');
@@ -37,6 +44,11 @@ describe('dados do Nível 1', () => {
 
     const ids = perfumes.map((perfume) => perfume.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('inclui as fotos da home na pasta pública', () => {
+    expect(existsSync(resolve(raiz, 'public', 'images', 'hero-frascos.jpg'))).toBe(true);
+    expect(existsSync(resolve(raiz, 'public', 'images', 'nossa-essencia.jpg'))).toBe(true);
   });
 
   it('carrega as perguntas do teste de indicação com opções e pesos', () => {
