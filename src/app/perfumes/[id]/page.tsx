@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import ProdutoPedido from '@/components/ProdutoPedido';
 import {
   FAMILIA_ROTULOS,
   INTENSIDADE_ROTULOS,
@@ -9,7 +10,6 @@ import {
   formatarPreco,
   perfumes,
 } from '@/lib/perfumes';
-import { buildWhatsAppOrderMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 type ProdutoPageProps = {
   params: Promise<{ id: string }>;
@@ -35,8 +35,6 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
   if (!perfume) {
     notFound();
   }
-
-  const whatsappUrl = buildWhatsAppUrl(buildWhatsAppOrderMessage(perfume));
 
   return (
     <article className="product">
@@ -107,20 +105,7 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
             </dl>
           </section>
 
-          {whatsappUrl ? (
-            <a
-              className="product__whatsapp"
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Pedir no WhatsApp
-            </a>
-          ) : (
-            <p className="product__whatsapp-indisponivel" role="status">
-              Pedido pelo WhatsApp indisponível no momento.
-            </p>
-          )}
+          <ProdutoPedido perfume={perfume} />
         </div>
       </div>
     </article>
