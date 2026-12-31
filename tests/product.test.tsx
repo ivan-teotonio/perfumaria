@@ -4,7 +4,7 @@ import { render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ProductPage, { generateMetadata, generateStaticParams } from '@/app/perfumes/[id]/page';
 import type { Perfume } from '@/lib/perfumes';
-import { buildWhatsAppContactUrl, buildWhatsAppUrl } from '@/lib/whatsapp';
+import { buildWhatsAppContactUrl, buildWhatsAppOrderMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 const perfumes = JSON.parse(
   readFileSync(resolve(__dirname, '..', 'data', 'perfumes.json'), 'utf-8'),
@@ -20,7 +20,7 @@ afterEach(() => {
 });
 
 describe('helper de WhatsApp', () => {
-  it('monta a URL wa.me com o nome do perfume codificado e o código do país', () => {
+  it('monta a URL wa.me com a mensagem codificada e o código do país', () => {
     expect(buildWhatsAppUrl('Brisa Cítrica')).toBe(
       'https://wa.me/5581987970471?text=Brisa%20C%C3%ADtrica',
     );
@@ -28,6 +28,26 @@ describe('helper de WhatsApp', () => {
       'https://wa.me/5581987970471?text=Noite%20%C3%82mbar',
     );
     expect(buildWhatsAppContactUrl()).toBe('https://wa.me/5581987970471');
+  });
+
+  it('monta uma mensagem de pedido completa com os dados do perfume', () => {
+    const mensagem = buildWhatsAppOrderMessage(perfumes[0]);
+
+    expect(mensagem).toContain('Olá! Gostaria de fazer um pedido:');
+    expect(mensagem).toContain(`Perfume: ${perfumes[0].nome}`);
+    expect(mensagem).toContain('Família olfativa: Cítrico');
+    expect(mensagem).toContain('Volume: 100 ml');
+    expect(mensagem).toContain('Preço unitário: R$ 189,90');
+    expect(mensagem).toContain('Quantidade: 1');
+    expect(mensagem).toContain('Total: R$ 189,90');
+    expect(mensagem).toContain('Pode confirmar disponibilidade, prazo de entrega e formas de pagamento?');
+  });
+
+  it('calcula o total de acordo com a quantidade informada', () => {
+    const mensagem = buildWhatsAppOrderMessage(perfumes[0], 2);
+
+    expect(mensagem).toContain('Quantidade: 2');
+    expect(mensagem).toContain('Total: R$ 379,80');
   });
 
   it('aceita número com formatação e adiciona o código do país a números locais', () => {
@@ -89,10 +109,17 @@ describe('página do perfume', () => {
     await renderProduct(perfume.id);
 
     const botao = screen.getByRole('link', { name: 'Pedir no WhatsApp' });
-    expect(botao).toHaveAttribute(
-      'href',
-      'https://wa.me/5581987970471?text=Brisa%20C%C3%ADtrica',
+    const href = botao.getAttribute('href') ?? '';
+    expect(href).toBe(
+      `https://wa.me/5581987970471?text=${encodeURIComponent(
+        buildWhatsAppOrderMessage(perfume),
+      )}`,
     );
+    const mensagem = new URL(href).searchParams.get('text') ?? '';
+    expect(mensagem).toContain(`Perfume: ${perfume.nome}`);
+    expect(mensagem).toContain('Preço unitário: R$ 189,90');
+    expect(mensagem).toContain('Quantidade: 1');
+    expect(mensagem).toContain('Total: R$ 189,90');
     expect(botao).toHaveAttribute('target', '_blank');
     expect(botao).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });

@@ -9,7 +9,7 @@ import {
   formatarPreco,
   perfumes,
 } from '@/lib/perfumes';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { buildWhatsAppOrderMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 type ProdutoPageProps = {
   params: Promise<{ id: string }>;
@@ -36,7 +36,7 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
     notFound();
   }
 
-  const whatsappUrl = buildWhatsAppUrl(perfume.nome);
+  const whatsappUrl = buildWhatsAppUrl(buildWhatsAppOrderMessage(perfume));
 
   return (
     <article className="product">

@@ -1,7 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FAMILIA_ROTULOS, formatarPreco, type Perfume } from '@/lib/perfumes';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import {
+  buildWhatsAppOrderMessage,
+  buildWhatsAppUrl,
+} from '@/lib/whatsapp';
 
 type BestSellerCardProps = {
   perfume: Perfume;
@@ -9,7 +12,7 @@ type BestSellerCardProps = {
 
 export default function BestSellerCard({ perfume }: BestSellerCardProps) {
   const tituloId = `destaque-${perfume.id}`;
-  const whatsappUrl = buildWhatsAppUrl(perfume.nome);
+  const whatsappUrl = buildWhatsAppUrl(buildWhatsAppOrderMessage(perfume));
 
   return (
     <article className="destaque-card" aria-labelledby={tituloId}>

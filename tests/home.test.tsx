@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import HomePage from '@/app/page';
 import { FAMILIA_ROTULOS, formatarPreco, perfumes } from '@/lib/perfumes';
+import { buildWhatsAppOrderMessage } from '@/lib/whatsapp';
 
 const destaques = perfumes.filter((perfume) => perfume.maisVendido);
 
@@ -74,7 +75,9 @@ describe('home redesenhada', () => {
       const botao = within(card).getByRole('link', { name: 'Pedir no WhatsApp' });
       expect(botao).toHaveAttribute(
         'href',
-        `https://wa.me/5581987970471?text=${encodeURIComponent(perfume.nome)}`,
+        `https://wa.me/5581987970471?text=${encodeURIComponent(
+          buildWhatsAppOrderMessage(perfume),
+        )}`,
       );
       expect(botao).toHaveAttribute('target', '_blank');
     });
