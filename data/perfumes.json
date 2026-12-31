@@ -1,0 +1,92 @@
+[
+  {
+    "id": "brisa-citrica",
+    "nome": "Brisa Cítrica",
+    "familia": "citrico",
+    "ocasiao": "dia",
+    "intensidade": "leve",
+    "descricao": "Perfume leve e refrescante, com notas cítricas que acompanham o dia a dia.",
+    "notas": {
+      "saida": "Limão siciliano e bergamota",
+      "corpo": "Flor de laranjeira e folhas verdes",
+      "fundo": "Almíscar branco e cedro leve"
+    },
+    "volume": "100 ml",
+    "imagem": null
+  },
+  {
+    "id": "jardim-de-maio",
+    "nome": "Jardim de Maio",
+    "familia": "floral",
+    "ocasiao": "dia",
+    "intensidade": "media",
+    "descricao": "Floral delicado, com flores brancas e um toque suave de rosas, ideal para o uso diário.",
+    "notas": {
+      "saida": "Jasmim e flor de laranjeira",
+      "corpo": "Rosa e peônia",
+      "fundo": "Almíscar suave e cedro"
+    },
+    "volume": "100 ml",
+    "imagem": null
+  },
+  {
+    "id": "madeira-serena",
+    "nome": "Madeira Serena",
+    "familia": "amadeirado",
+    "ocasiao": "trabalho",
+    "intensidade": "media",
+    "descricao": "Amadeirado equilibrado, com madeiras secas e um leve toque especiado para o trabalho e os estudos.",
+    "notas": {
+      "saida": "Bergamota e pimenta rosa",
+      "corpo": "Cedro e sândalo",
+      "fundo": "Vetiver e âmbar"
+    },
+    "volume": "100 ml",
+    "imagem": null
+  },
+  {
+    "id": "noite-ambar",
+    "nome": "Noite Âmbar",
+    "familia": "oriental",
+    "ocasiao": "noite",
+    "intensidade": "intensa",
+    "descricao": "Oriental intenso, com especiarias, âmbar e baunilha para ocasiões à noite e festas.",
+    "notas": {
+      "saida": "Cardamomo e pimenta-do-reino",
+      "corpo": "Âmbar e incenso",
+      "fundo": "Baunilha e patchouli"
+    },
+    "volume": "100 ml",
+    "imagem": null
+  },
+  {
+    "id": "doce-encanto",
+    "nome": "Doce Encanto",
+    "familia": "gourmand",
+    "ocasiao": "noite",
+    "intensidade": "media",
+    "descricao": "Gourmand envolvente, com frutas vermelhas, caramelo e baunilha, para noites especiais.",
+    "notas": {
+      "saida": "Frutas vermelhas e caramelo",
+      "corpo": "Baunilha e praliné",
+      "fundo": "Fava tonka e almíscar"
+    },
+    "volume": "100 ml",
+    "imagem": null
+  },
+  {
+    "id": "mare-alta",
+    "nome": "Maré Alta",
+    "familia": "aquatico",
+    "ocasiao": "trabalho",
+    "intensidade": "leve",
+    "descricao": "Aquático leve e fresco, com notas marinhas e um fundo amadeirado, para o trabalho e o dia a dia.",
+    "notas": {
+      "saida": "Notas marinhas e limão",
+      "corpo": "Lavanda e sálvia",
+      "fundo": "Madeira flutuante e almíscar"
+    },
+    "volume": "100 ml",
+    "imagem": null
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "perguntas": [
+    {
+      "id": "ocasiao",
+      "titulo": "Para quando é o perfume?",
+      "opcoes": [
+        { "valor": "dia", "rotulo": "Passeios e dia a dia" },
+        { "valor": "trabalho", "rotulo": "Trabalho e estudo" },
+        { "valor": "noite", "rotulo": "Noite e festas" }
+      ]
+    },
+    {
+      "id": "intensidade",
+      "titulo": "Que intensidade você prefere?",
+      "opcoes": [
+        { "valor": "leve", "rotulo": "Leve" },
+        { "valor": "media", "rotulo": "Moderada" },
+        { "valor": "intensa", "rotulo": "Marcante" }
+      ]
+    },
+    {
+      "id": "familia",
+      "titulo": "Qual cheiro mais agrada você?",
+      "opcoes": [
+        { "valor": "citrico", "rotulo": "Frutas cítricas" },
+        { "valor": "floral", "rotulo": "Flores" },
+        { "valor": "amadeirado", "rotulo": "Madeiras" },
+        { "valor": "oriental", "rotulo": "Especiarias e âmbar" },
+        { "valor": "gourmand", "rotulo": "Doces e baunilha" },
+        { "valor": "aquatico", "rotulo": "Mar e frescor" }
+      ]
+    }
+  ],
+  "pesos": {
+    "familia": 3,
+    "ocasiao": 2,
+    "intensidade": 1
+  }
+}
