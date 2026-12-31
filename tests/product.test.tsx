@@ -1,0 +1,118 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import ProductPage, { generateMetadata, generateStaticParams } from '@/app/perfumes/[id]/page';
+import type { Perfume } from '@/lib/perfumes';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
+
+const perfumes = JSON.parse(
+  readFileSync(resolve(__dirname, '..', 'data', 'perfumes.json'), 'utf-8'),
+) as Perfume[];
+
+async function renderProduct(id: string) {
+  const element = await ProductPage({ params: Promise.resolve({ id }) });
+  return render(element);
+}
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
+describe('helper de WhatsApp', () => {
+  it('monta a URL wa.me com o nome do perfume codificado', () => {
+    expect(buildWhatsAppUrl('Brisa Cítrica')).toBe(
+      'https://wa.me/81987970471?text=Brisa%20C%C3%ADtrica',
+    );
+    expect(buildWhatsAppUrl('Noite Âmbar')).toBe(
+      'https://wa.me/81987970471?text=Noite%20%C3%82mbar',
+    );
+  });
+
+  it('aceita número com formatação e remove caracteres não numéricos', () => {
+    expect(buildWhatsAppUrl('Doce Encanto', '+55 (81) 98797-0471')).toBe(
+      'https://wa.me/5581987970471?text=Doce%20Encanto',
+    );
+  });
+
+  it('retorna null quando o número está faltando ou é inválido', () => {
+    expect(buildWhatsAppUrl('Brisa Cítrica', null)).toBeNull();
+    expect(buildWhatsAppUrl('Brisa Cítrica', '')).toBeNull();
+    expect(buildWhatsAppUrl('Brisa Cítrica', '123')).toBeNull();
+    expect(buildWhatsAppUrl('Brisa Cítrica', 'abc')).toBeNull();
+  });
+
+  it('usa a variável de ambiente quando definida e trata valor vazio', () => {
+    vi.stubEnv('NEXT_PUBLIC_WHATSAPP_NUMERO', '5511999998888');
+    expect(buildWhatsAppUrl('Maré Alta')).toBe(
+      'https://wa.me/5511999998888?text=Mar%C3%A9%20Alta',
+    );
+
+    vi.stubEnv('NEXT_PUBLIC_WHATSAPP_NUMERO', '');
+    expect(buildWhatsAppUrl('Maré Alta')).toBeNull();
+  });
+});
+
+describe('página do perfume', () => {
+  it('gera parâmetros estáticos para todos os perfumes do catálogo', () => {
+    expect(generateStaticParams()).toEqual(perfumes.map((perfume) => ({ id: perfume.id })));
+  });
+
+  it('mostra nome, descrição, notas olfativas e imagem provisória', async () => {
+    const perfume = perfumes[2];
+    await renderProduct(perfume.id);
+
+    expect(screen.getByRole('heading', { level: 1, name: perfume.nome })).toBeInTheDocument();
+    expect(screen.getByText(perfume.descricao)).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: `Imagem provisória de ${perfume.nome}` }),
+    ).toBeInTheDocument();
+
+    const notas = screen.getByRole('region', { name: 'Notas olfativas' });
+    expect(within(notas).getByText(perfume.notas.saida)).toBeInTheDocument();
+    expect(within(notas).getByText(perfume.notas.corpo)).toBeInTheDocument();
+    expect(within(notas).getByText(perfume.notas.fundo)).toBeInTheDocument();
+
+    expect(screen.getByText(perfume.volume)).toBeInTheDocument();
+  });
+
+  it('exibe o botão "Pedido no WhatsApp" com o link correto', async () => {
+    const perfume = perfumes[0];
+    await renderProduct(perfume.id);
+
+    const botao = screen.getByRole('link', { name: 'Pedido no WhatsApp' });
+    expect(botao).toHaveAttribute(
+      'href',
+      'https://wa.me/81987970471?text=Brisa%20C%C3%ADtrica',
+    );
+    expect(botao).toHaveAttribute('target', '_blank');
+    expect(botao).toHaveAttribute('rel', expect.stringContaining('noopener'));
+  });
+
+  it('oferece link de volta para o catálogo', async () => {
+    await renderProduct(perfumes[0].id);
+
+    expect(screen.getByRole('link', { name: /voltar ao catálogo/i })).toHaveAttribute('href', '/');
+  });
+
+  it('mostra aviso quando o número do WhatsApp não está configurado', async () => {
+    vi.stubEnv('NEXT_PUBLIC_WHATSAPP_NUMERO', '');
+    await renderProduct(perfumes[0].id);
+
+    expect(screen.queryByRole('link', { name: 'Pedido no WhatsApp' })).not.toBeInTheDocument();
+    expect(screen.getByText(/Pedido pelo WhatsApp indisponível no momento/i)).toBeInTheDocument();
+  });
+
+  it('retorna 404 para perfume inexistente', async () => {
+    await expect(
+      ProductPage({ params: Promise.resolve({ id: 'nao-existe' }) }),
+    ).rejects.toThrow();
+  });
+
+  it('define título de metadata com o nome do perfume', async () => {
+    const metadata = await generateMetadata({
+      params: Promise.resolve({ id: perfumes[0].id }),
+    });
+    expect(metadata.title).toContain(perfumes[0].nome);
+  });
+});
