@@ -75,11 +75,11 @@ describe('página do perfume', () => {
     expect(screen.getByText(perfume.volume)).toBeInTheDocument();
   });
 
-  it('exibe o botão "Pedido no WhatsApp" com o link correto', async () => {
+  it('exibe o botão "Pedir no WhatsApp" com o link correto', async () => {
     const perfume = perfumes[0];
     await renderProduct(perfume.id);
 
-    const botao = screen.getByRole('link', { name: 'Pedido no WhatsApp' });
+    const botao = screen.getByRole('link', { name: 'Pedir no WhatsApp' });
     expect(botao).toHaveAttribute(
       'href',
       'https://wa.me/81987970471?text=Brisa%20C%C3%ADtrica',
@@ -101,7 +101,7 @@ describe('página do perfume', () => {
     vi.stubEnv('NEXT_PUBLIC_WHATSAPP_NUMERO', '');
     await renderProduct(perfumes[0].id);
 
-    expect(screen.queryByRole('link', { name: 'Pedido no WhatsApp' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Pedir no WhatsApp' })).not.toBeInTheDocument();
     expect(screen.getByText(/Pedido pelo WhatsApp indisponível no momento/i)).toBeInTheDocument();
   });
 

@@ -96,6 +96,7 @@ describe('catálogo de perfumes', () => {
     const cards = screen.getAllByRole('article');
     expect(cards).toHaveLength(1);
     expect(screen.getByRole('article', { name: 'Noite Âmbar' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Limpar busca' })).toHaveAttribute('href', '/catalogo');
   });
 
   it('encontra perfumes também pelas notas olfativas', async () => {
@@ -120,6 +121,10 @@ describe('catálogo de perfumes', () => {
 
     expect(screen.queryAllByRole('article')).toHaveLength(0);
     expect(screen.getByText(/Nenhum perfume encontrado/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver catálogo completo' })).toHaveAttribute(
+      'href',
+      '/catalogo',
+    );
   });
 
   it('renderiza PerfumeCard isoladamente com imagem quando houver', () => {

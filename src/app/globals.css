@@ -5,11 +5,13 @@
   --bege: #e5d3c0;
   --dourado: #b8924f;
   --dourado-claro: #d8bc86;
+  --dourado-texto: #7d6137;
+  --foco: #735a34;
   --texto: #2b2222;
   --texto-suave: #6b5a56;
   --superficie: #fcf8f3;
   --borda: rgba(92, 18, 36, 0.12);
-  --borda-forte: rgba(92, 18, 36, 0.22);
+  --borda-forte: rgba(92, 18, 36, 0.55);
   --borda-dourada: rgba(184, 146, 79, 0.32);
   --sombra-suave: 0 20px 45px -32px rgba(43, 34, 34, 0.45);
   --raio: 3px;
@@ -30,6 +32,16 @@ body {
   padding: 0;
 }
 
+html {
+  scrollbar-color: var(--dourado) var(--creme);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   min-height: 100vh;
   display: flex;
@@ -39,6 +51,7 @@ body {
   color: var(--texto);
   background: var(--creme);
   line-height: 1.6;
+  accent-color: var(--vinho);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -51,6 +64,11 @@ h4 {
   color: var(--vinho);
   line-height: 1.18;
   letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -62,9 +80,19 @@ img {
   height: auto;
 }
 
+::selection {
+  background: var(--vinho);
+  color: var(--creme);
+}
+
 :focus-visible {
-  outline: 2px solid var(--dourado);
+  outline: 2px solid var(--foco);
   outline-offset: 3px;
+}
+
+.site-footer :focus-visible,
+.cookie-notice :focus-visible {
+  outline-color: var(--dourado-claro);
 }
 
 .container {
@@ -95,7 +123,7 @@ img {
 
 .site-header__inner {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
     'brand search'
     'nav nav';
@@ -130,13 +158,14 @@ img {
 .site-nav a {
   color: var(--texto);
   text-decoration: none;
-  padding: 0.25rem 0;
+  padding: 0.3rem 0.1rem;
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .site-nav a:hover,
-.site-nav a:focus-visible {
+.site-nav a:focus-visible,
+.site-nav a[aria-current='page'] {
   color: var(--vinho);
   border-bottom-color: var(--dourado);
 }
@@ -147,8 +176,10 @@ img {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  width: min(100%, 190px);
-  border-bottom: 1px solid var(--borda-forte);
+  width: 100%;
+  max-width: 190px;
+  min-width: 0;
+  border-bottom: 1px solid var(--dourado-texto);
 }
 
 .site-search__input {
@@ -158,13 +189,14 @@ img {
   border: 0;
   background: transparent;
   color: var(--texto);
+  caret-color: var(--vinho);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 
 .site-search__input::placeholder {
   color: var(--texto-suave);
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .site-search__input:focus-visible {
@@ -172,17 +204,19 @@ img {
 }
 
 .site-search:focus-within {
-  border-bottom-color: var(--dourado);
+  border-bottom-color: var(--vinho);
+  box-shadow: 0 1px 0 0 var(--vinho);
 }
 
 .site-search__botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.35rem;
+  padding: 0.5rem;
   border: 0;
+  border-radius: 2px;
   background: transparent;
-  color: var(--dourado);
+  color: var(--dourado-texto);
   cursor: pointer;
 }
 
@@ -194,6 +228,12 @@ img {
   flex: 1;
   padding-top: 0;
   padding-bottom: 4rem;
+}
+
+@media (max-width: 899px) {
+  .site-search__input {
+    font-size: 1rem;
+  }
 }
 
 @media (min-width: 900px) {
@@ -211,6 +251,7 @@ img {
 
   .site-search {
     width: 220px;
+    max-width: none;
   }
 }
 
@@ -221,15 +262,6 @@ img {
   gap: 2.25rem;
   align-items: center;
   padding: 2.5rem 0 3rem;
-}
-
-.hero__chamada {
-  margin: 0 0 0.9rem;
-  color: var(--dourado);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
 }
 
 .hero__titulo {
@@ -268,6 +300,9 @@ img {
 
 .hero__midia {
   position: relative;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
 }
 
 .hero__midia::before {
@@ -297,6 +332,11 @@ img {
     padding: 4.5rem 0 5rem;
   }
 
+  .hero__midia {
+    max-width: none;
+    margin-inline: 0;
+  }
+
   .hero__subtitulo {
     font-size: 1.05rem;
   }
@@ -323,7 +363,7 @@ img {
 }
 
 .diferencial__icone {
-  color: var(--dourado);
+  color: var(--dourado-texto);
   margin-bottom: 0.6rem;
 }
 
@@ -366,15 +406,6 @@ img {
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
   margin-bottom: 2rem;
-}
-
-.secao__sobretitulo {
-  margin: 0 0 0.35rem;
-  color: var(--dourado);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
 }
 
 .secao__titulo {
@@ -438,7 +469,7 @@ img {
   gap: 0.6rem;
   border-bottom: 1px solid var(--borda-dourada);
   background: linear-gradient(155deg, #f3eae0 0%, #e5d3c0 100%);
-  color: var(--dourado);
+  color: var(--dourado-texto);
   font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -453,8 +484,8 @@ img {
 
 .destaque-card__familia {
   margin: 0 0 0.35rem;
-  color: var(--dourado);
-  font-size: 0.68rem;
+  color: var(--dourado-texto);
+  font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -478,13 +509,17 @@ img {
 
 .destaque-card__preco {
   margin: 0 0 1.1rem;
-  color: var(--texto);
-  font-size: 0.95rem;
+  color: var(--vinho);
+  font-size: 1rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .destaque-card__botao {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
   margin-top: auto;
   padding: 0.75rem 1rem;
   border: 1px solid var(--vinho);
@@ -516,9 +551,51 @@ img {
   text-align: center;
 }
 
+@media (min-width: 360px) {
+  .mais-vendidos__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 559px) {
+  .destaque-card__conteudo {
+    padding: 0.85rem 0.8rem 0.9rem;
+  }
+
+  .destaque-card__familia {
+    margin-bottom: 0.25rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+
+  .destaque-card__nome {
+    margin-bottom: 0.35rem;
+    font-size: 1.1rem;
+    line-height: 1.2;
+  }
+
+  .destaque-card__preco {
+    margin-bottom: 0.8rem;
+    font-size: 0.92rem;
+  }
+
+  .destaque-card__botao,
+  .destaque-card__indisponivel {
+    padding: 0.65rem 0.35rem;
+    font-size: 0.72rem;
+    letter-spacing: 0;
+  }
+
+  .destaque-card__botao {
+    white-space: nowrap;
+  }
+}
+
 @media (min-width: 560px) {
   .mais-vendidos__grade {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 }
 
@@ -547,6 +624,7 @@ img {
 
 .essencia__texto p {
   margin: 0 0 1rem;
+  max-width: 38rem;
   color: var(--texto-suave);
   font-size: 0.95rem;
   line-height: 1.8;
@@ -563,6 +641,12 @@ img {
   text-underline-offset: 5px;
 }
 
+.essencia__midia {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
 .essencia__imagem {
   display: block;
   width: 100%;
@@ -577,6 +661,11 @@ img {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
     gap: 4.5rem;
     padding: 2rem 0 3rem;
+  }
+
+  .essencia__midia {
+    max-width: none;
+    margin-inline: 0;
   }
 
   .essencia__texto p {
@@ -652,6 +741,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  padding: 0.15rem 0;
   font-size: 0.85rem;
 }
 
@@ -694,7 +784,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.85rem var(--espaco);
+  padding: 0.85rem var(--espaco) calc(0.85rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--borda-dourada);
   background: var(--vinho);
   color: var(--creme);
@@ -712,6 +802,7 @@ img {
 }
 
 .cookie-notice button {
+  min-height: 2.75rem;
   padding: 0.5rem 1.1rem;
   border: 0;
   border-radius: 2px;
@@ -770,21 +861,38 @@ img {
   line-height: 1.7;
 }
 
-.catalog__resultado {
+.catalog__busca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
   margin: 0 0 1.25rem;
-  color: var(--dourado);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
+  color: var(--dourado-texto);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.catalog__limpar {
+  color: var(--vinho);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--dourado);
+  text-underline-offset: 4px;
 }
 
 .catalog__vazio {
   margin: 0;
-  padding: 2rem;
+  padding: 2.5rem 1.5rem;
   border: 1px solid var(--borda-dourada);
   border-radius: var(--raio);
   background: var(--superficie);
   color: var(--texto-suave);
   text-align: center;
+}
+
+.catalog__vazio p {
+  margin: 0 0 0.85rem;
 }
 
 .catalog__grade {
@@ -811,6 +919,13 @@ img {
   border-radius: var(--raio);
   background: var(--superficie);
   box-shadow: var(--sombra-suave);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.perfume-card:hover,
+.perfume-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 50px -30px rgba(43, 34, 34, 0.5);
 }
 
 .perfume-card__link {
@@ -819,6 +934,10 @@ img {
   height: 100%;
   color: inherit;
   text-decoration: none;
+}
+
+.perfume-card__link:focus-visible {
+  outline-offset: -4px;
 }
 
 .perfume-card__link:hover .perfume-card__nome,
@@ -843,7 +962,7 @@ img {
   justify-content: center;
   border-bottom: 1px solid var(--borda-dourada);
   background: linear-gradient(155deg, #f3eae0 0%, #e5d3c0 100%);
-  color: var(--dourado);
+  color: var(--dourado-texto);
   font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -851,6 +970,7 @@ img {
 
 .perfume-card__conteudo {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 0.75rem;
   padding: 1.25rem;
@@ -859,6 +979,14 @@ img {
 .perfume-card__nome {
   margin: 0;
   font-size: 1.35rem;
+}
+
+.perfume-card__preco {
+  margin: -0.15rem 0 0;
+  color: var(--vinho);
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .perfume-card__fichas,
@@ -881,7 +1009,7 @@ img {
 
 .perfume-card__fichas dt {
   display: inline;
-  color: #8a6d4b;
+  color: var(--dourado-texto);
   font-weight: 500;
 }
 
@@ -927,6 +1055,25 @@ img {
   color: var(--texto-suave);
 }
 
+.perfume-card__ver {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  color: var(--vinho);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.perfume-card__ver span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.perfume-card__link:hover .perfume-card__ver span,
+.perfume-card__link:focus-visible .perfume-card__ver span {
+  transform: translateX(3px);
+}
+
 /* ---------- Página do produto ---------- */
 
 .product {
@@ -965,15 +1112,23 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--dourado);
+  color: var(--dourado-texto);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .product__nome {
-  margin: 0 0 1rem;
+  margin: 0 0 0.4rem;
   font-size: clamp(2rem, 6vw, 2.75rem);
+}
+
+.product__preco {
+  margin: 0 0 1.25rem;
+  color: var(--vinho);
+  font-size: 1.4rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .product__fichas {
@@ -992,7 +1147,7 @@ img {
 
 .product__fichas dt {
   display: inline;
-  color: #8a6d4b;
+  color: var(--dourado-texto);
   font-weight: 500;
 }
 
@@ -1031,7 +1186,7 @@ img {
 }
 
 .product__notas dt {
-  color: var(--dourado);
+  color: var(--dourado-texto);
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -1121,7 +1276,7 @@ img {
 
 .quiz__progresso {
   margin: 0 0 0.4rem;
-  color: var(--dourado);
+  color: var(--dourado-texto);
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -1155,7 +1310,7 @@ img {
 
 .quiz__opcao:hover,
 .quiz__opcao:focus-visible {
-  border-color: var(--dourado);
+  border-color: var(--dourado-texto);
   background: #f2e8dc;
 }
 
@@ -1167,14 +1322,14 @@ img {
 
 .quiz__voltar {
   margin-top: 1.25rem;
-  padding: 0.5rem 0.9rem;
+  padding: 0.65rem 1rem;
   background: transparent;
   font-size: 0.82rem;
 }
 
 .quiz__voltar:hover,
 .quiz__voltar:focus-visible {
-  border-color: var(--dourado);
+  border-color: var(--dourado-texto);
 }
 
 .quiz--resultado {
@@ -1203,8 +1358,8 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--dourado);
-  font-size: 0.68rem;
+  color: var(--dourado-texto);
+  font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -1253,7 +1408,7 @@ img {
 
 .quiz__botao--secundario:hover,
 .quiz__botao--secundario:focus-visible {
-  border-color: var(--dourado);
+  border-color: var(--dourado-texto);
   background: #f2e8dc;
   color: var(--vinho);
 }
@@ -1277,7 +1432,14 @@ img {
     scroll-behavior: auto !important;
   }
 
-  .destaque-card:hover {
+  .destaque-card:hover,
+  .perfume-card:hover,
+  .perfume-card:focus-within {
+    transform: none;
+  }
+
+  .perfume-card__link:hover .perfume-card__ver span,
+  .perfume-card__link:focus-visible .perfume-card__ver span {
     transform: none;
   }
 }

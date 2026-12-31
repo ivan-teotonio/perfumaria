@@ -51,7 +51,6 @@ export default function HomePage() {
     <>
       <section className="hero" aria-labelledby="hero-titulo">
         <div className="hero__texto">
-          <p className="hero__chamada">Perfumaria</p>
           <h1 id="hero-titulo" className="hero__titulo">
             Um perfume para cada momento seu.
           </h1>
@@ -78,6 +77,7 @@ export default function HomePage() {
       </section>
 
       <section className="diferenciais" aria-label="Nossos diferenciais">
+        <h2 className="visually-hidden">Nossos diferenciais</h2>
         <ul className="diferenciais__lista">
           {diferenciais.map((item) => (
             <li key={item.titulo} className="diferencial">
@@ -105,7 +105,6 @@ export default function HomePage() {
       <section className="mais-vendidos" aria-labelledby="mais-vendidos-titulo">
         <div className="secao__cabecalho">
           <div>
-            <p className="secao__sobretitulo">Seleção da casa</p>
             <h2 id="mais-vendidos-titulo" className="secao__titulo">
               Mais vendidos
             </h2>
@@ -124,7 +123,6 @@ export default function HomePage() {
 
       <section id="nossa-essencia" className="essencia" aria-labelledby="essencia-titulo">
         <div className="essencia__texto">
-          <p className="secao__sobretitulo">Sobre a Perfumaria</p>
           <h2 id="essencia-titulo" className="secao__titulo">
             Nossa essência
           </h2>

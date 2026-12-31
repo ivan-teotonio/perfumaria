@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Inter, Playfair_Display } from 'next/font/google';
 import CookieNotice from '@/components/CookieNotice';
+import SiteNav from '@/components/SiteNav';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -32,12 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               Perfumaria
             </Link>
 
-            <nav className="site-nav" aria-label="Navegação principal">
-              <Link href="/">Início</Link>
-              <Link href="/catalogo">Catálogo</Link>
-              <Link href="/teste-de-indicacao">Teste de indicação</Link>
-              <Link href="/#nossa-essencia">Nossa essência</Link>
-            </nav>
+            <SiteNav />
 
             <form className="site-search" action="/catalogo" method="get" role="search">
               <label htmlFor="busca" className="visually-hidden">

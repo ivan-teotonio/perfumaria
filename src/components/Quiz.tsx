@@ -49,7 +49,7 @@ export default function Quiz() {
                 src={resultado.imagem}
                 alt={resultado.nome}
                 width={480}
-                height={480}
+                height={600}
                 unoptimized
                 className="quiz__imagem"
               />
