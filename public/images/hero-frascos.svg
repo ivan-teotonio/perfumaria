@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="titulo-hero">
+  <title id="titulo-hero">Ilustração provisória de frascos de perfume sobre pedra clara</title>
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#F7F1EA" />
+      <stop offset="1" stop-color="#E5D3C0" />
+    </linearGradient>
+    <linearGradient id="arco" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EFE2D3" />
+      <stop offset="1" stop-color="#DEC8B2" />
+    </linearGradient>
+    <linearGradient id="pedra-topo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F4EBE0" />
+      <stop offset="0.5" stop-color="#EADCCB" />
+      <stop offset="1" stop-color="#DCC8B3" />
+    </linearGradient>
+    <linearGradient id="pedra-frente" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9C3AC" />
+      <stop offset="1" stop-color="#C4A98D" />
+    </linearGradient>
+    <linearGradient id="vidro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75" />
+      <stop offset="0.5" stop-color="#F6EDE3" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="ambar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9A45C" />
+      <stop offset="1" stop-color="#A86B2F" />
+    </linearGradient>
+    <linearGradient id="blush" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E7BFB6" />
+      <stop offset="1" stop-color="#C98B86" />
+    </linearGradient>
+    <linearGradient id="vinho" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8A3047" />
+      <stop offset="1" stop-color="#5C1224" />
+    </linearGradient>
+    <linearGradient id="dourado" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D8BC86" />
+      <stop offset="0.5" stop-color="#B8924F" />
+      <stop offset="1" stop-color="#8E6C33" />
+    </linearGradient>
+    <radialGradient id="sombra" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2B2222" stop-opacity="0.28" />
+      <stop offset="1" stop-color="#2B2222" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="720" height="900" fill="url(#fundo)" />
+  <path d="M110 720V330c0-118 112-200 250-200s250 82 250 200v390Z" fill="url(#arco)" opacity="0.85" />
+  <circle cx="560" cy="190" r="120" fill="#F7F1EA" opacity="0.45" />
+
+  <ellipse cx="360" cy="712" rx="300" ry="34" fill="url(#sombra)" />
+  <path d="M60 640 150 565h420l90 75Z" fill="url(#pedra-topo)" />
+  <path d="M60 640h600v120H60Z" fill="url(#pedra-frente)" />
+  <path d="M60 640h600" stroke="#F7F1EA" stroke-opacity="0.5" stroke-width="2" />
+  <path d="M150 565 210 640M570 565 510 640" stroke="#B8924F" stroke-opacity="0.18" stroke-width="1.5" />
+
+  <!-- frasco central (vinho) -->
+  <g>
+    <ellipse cx="360" cy="640" rx="96" ry="14" fill="#2B2222" opacity="0.18" />
+    <rect x="306" y="290" width="108" height="350" rx="14" fill="url(#vidro)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5" />
+    <rect x="316" y="380" width="88" height="250" rx="10" fill="url(#vinho)" opacity="0.92" />
+    <rect x="316" y="380" width="88" height="24" rx="8" fill="#A64B63" opacity="0.5" />
+    <rect x="334" y="246" width="52" height="50" rx="5" fill="url(#dourado)" />
+    <rect x="328" y="232" width="64" height="18" rx="4" fill="url(#dourado)" />
+    <rect x="330" y="450" width="60" height="86" rx="2" fill="#F7F1EA" opacity="0.9" />
+    <path d="M342 478h36M346 494h28M352 510h16" stroke="#B8924F" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M326 310v280" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round" />
+  </g>
+
+  <!-- frasco esquerdo (âmbar) -->
+  <g>
+    <ellipse cx="222" cy="640" rx="80" ry="12" fill="#2B2222" opacity="0.16" />
+    <rect x="160" y="380" width="124" height="260" rx="18" fill="url(#vidro)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5" />
+    <rect x="172" y="454" width="100" height="174" rx="12" fill="url(#ambar)" opacity="0.92" />
+    <rect x="172" y="454" width="100" height="18" rx="8" fill="#E7BE80" opacity="0.55" />
+    <rect x="196" y="336" width="52" height="48" rx="5" fill="url(#dourado)" />
+    <rect x="190" y="322" width="64" height="18" rx="4" fill="url(#dourado)" />
+    <rect x="190" y="508" width="64" height="76" rx="2" fill="#F7F1EA" opacity="0.88" />
+    <path d="M204 538h36M208 554h28M214 570h16" stroke="#B8924F" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M176 400v226" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <!-- frasco direito (blush) -->
+  <g>
+    <ellipse cx="500" cy="640" rx="78" ry="12" fill="#2B2222" opacity="0.16" />
+    <path d="M450 640V350c0-18 14-30 32-30h36c18 0 32 12 32 30v290Z" fill="url(#vidro)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5" />
+    <path d="M462 640V458c0-8 6-14 14-14h52c8 0 14 6 14 14v182Z" fill="url(#blush)" opacity="0.92" />
+    <rect x="482" y="290" width="52" height="44" rx="5" fill="url(#dourado)" />
+    <circle cx="508" cy="278" r="16" fill="url(#dourado)" />
+    <rect x="480" y="512" width="56" height="70" rx="2" fill="#F7F1EA" opacity="0.88" />
+    <path d="M493 540h30M497 556h22M503 572h10" stroke="#B8924F" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M466 366v254" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <!-- ramo seco -->
+  <g stroke="#B8924F" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.8">
+    <path d="M120 640c22-90 44-170 58-260" />
+    <path d="M152 470c14 4 24 14 28 28M143 510c-14 2-24 12-30 24M160 430c10 0 20 6 26 16M136 552c12 0 22 8 26 18" />
+  </g>
+  <g fill="#C9B08C" opacity="0.75">
+    <ellipse cx="184" cy="500" rx="8" ry="18" transform="rotate(28 184 500)" />
+    <ellipse cx="110" cy="536" rx="7" ry="16" transform="rotate(-30 110 536)" />
+    <ellipse cx="188" cy="448" rx="7" ry="16" transform="rotate(24 188 448)" />
+    <ellipse cx="164" cy="574" rx="7" ry="15" transform="rotate(32 164 574)" />
+  </g>
+</svg>
