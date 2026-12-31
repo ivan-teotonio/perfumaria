@@ -7,6 +7,7 @@ O cliente quer uma plataforma web para vender perfumes em tres etapas: vitrine c
 - Catalogo de perfumes (dados textuais; usar placeholders no lugar de fotos, pois nao ha fotos definidas) no celular e no computador (N1-01). Ha cerca de 50 perfumes (6 placeholders listados).
 - Pagina de cada perfume: descricao e notas olfativas, corpo e fundo (N1-02).
 - Botao de pedido que abre o WhatsApp da loja com o nome do perfume escrito (N1-03). (Numero da loja: 81 987970471, para a demonstracao.)
+- Selecao de quantidade na pagina do produto (N1-07). A quantidade comeca em 1 e e somada ao preco unitario; o total e incluido na mensagem enviada ao WhatsApp.
 - Teste de indicacao: poucas perguntas, recomenda um perfume do catalogo (N1-04). Detalhes: fluxo, perguntas, pontuacao, perfumes placeholders, resultado.
 - WhatsApp Business: conta criada, com catalogo e respostas rapidas (N1-05).
 - Metricas basicas: o lojista consegue ver os acessos (N1-06).

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ProductPage, { generateMetadata, generateStaticParams } from '@/app/perfumes/[id]/page';
 import type { Perfume } from '@/lib/perfumes';
@@ -131,6 +131,43 @@ describe('página do perfume', () => {
       'href',
       '/catalogo',
     );
+  });
+
+  it('inicia a quantidade em 1 e recalcula total e mensagem do WhatsApp ao ajustar', async () => {
+    const { container } = await renderProduct(perfumes[0].id);
+
+    const valorQuantidade = container.querySelector('.product__quantidade-valor');
+    expect(valorQuantidade).toHaveTextContent('1');
+    expect(screen.getByText('Total: R$ 189,90')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Aumentar quantidade' }));
+    expect(valorQuantidade).toHaveTextContent('2');
+    expect(screen.getByText('Total: R$ 379,80')).toBeInTheDocument();
+
+    const botao = screen.getByRole('link', { name: 'Pedir no WhatsApp' });
+    const href = botao.getAttribute('href') ?? '';
+    const mensagem = new URL(href).searchParams.get('text') ?? '';
+    expect(mensagem).toContain('Quantidade: 2');
+    expect(mensagem).toContain('Total: R$ 379,80');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Diminuir quantidade' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Diminuir quantidade' }));
+    expect(valorQuantidade).toHaveTextContent('1');
+    expect(screen.getByText('Total: R$ 189,90')).toBeInTheDocument();
+
+    const hrefFinal = screen
+      .getByRole('link', { name: 'Pedir no WhatsApp' })
+      .getAttribute('href') ?? '';
+    const mensagemFinal = new URL(hrefFinal).searchParams.get('text') ?? '';
+    expect(mensagemFinal).toContain('Quantidade: 1');
+    expect(mensagemFinal).toContain('Total: R$ 189,90');
+  });
+
+  it('não diminui a quantidade abaixo de 1', async () => {
+    await renderProduct(perfumes[0].id);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Diminuir quantidade' }));
+    expect(screen.getByText('Total: R$ 189,90')).toBeInTheDocument();
   });
 
   it('mostra aviso quando o número do WhatsApp não está configurado', async () => {
