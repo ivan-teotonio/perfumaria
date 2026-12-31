@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Inter, Playfair_Display } from 'next/font/google';
 import CookieNotice from '@/components/CookieNotice';
 import SiteNav from '@/components/SiteNav';
+import { buildWhatsAppContactUrl } from '@/lib/whatsapp';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -24,6 +25,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const whatsappUrl = buildWhatsAppContactUrl();
+
   return (
     <html lang="pt-BR" className={`${playfair.variable} ${inter.variable}`}>
       <body>
@@ -100,9 +103,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <div className="site-footer__coluna">
               <h2>Contato e redes</h2>
               <nav aria-label="Contato e redes sociais">
-                <a href="https://wa.me/81987970471" target="_blank" rel="noopener noreferrer">
-                  WhatsApp (81) 98797-0471
-                </a>
+                {whatsappUrl && (
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    WhatsApp (81) 98797-0471
+                  </a>
+                )}
                 <a
                   href="#"
                   aria-label="Instagram (perfil provisório de demonstração)"
