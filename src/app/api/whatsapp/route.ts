@@ -66,4 +66,4 @@ export async function enviarMensagemWhatsApp(
   return response;
 }
 
-export { enviarMensagemWhatsApp };
+
