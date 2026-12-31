@@ -2,7 +2,6 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import HomePage from '@/app/page';
 import { FAMILIA_ROTULOS, formatarPreco, perfumes } from '@/lib/perfumes';
-import { buildWhatsAppOrderMessage } from '@/lib/whatsapp';
 
 const destaques = perfumes.filter((perfume) => perfume.maisVendido);
 
@@ -47,7 +46,7 @@ describe('home redesenhada', () => {
     expect(within(faixa).getByText('Funciona no celular')).toBeInTheDocument();
   });
 
-  it('lista 4 perfis em "Mais vendidos" com foto, nome, família, preço e botão de WhatsApp', () => {
+  it('lista 4 perfis em "Mais vendidos" com foto, nome, família, preço e botão para os detalhes', () => {
     render(<HomePage />);
 
     expect(destaques).toHaveLength(4);
@@ -72,14 +71,9 @@ describe('home redesenhada', () => {
         formatarPreco(perfume.preco).replace(/\u00a0/g, ' '),
       );
 
-      const botao = within(card).getByRole('link', { name: 'Pedir no WhatsApp' });
-      expect(botao).toHaveAttribute(
-        'href',
-        `https://wa.me/5581987970471?text=${encodeURIComponent(
-          buildWhatsAppOrderMessage(perfume),
-        )}`,
-      );
-      expect(botao).toHaveAttribute('target', '_blank');
+      const botao = within(card).getByRole('link', { name: 'Ver detalhes' });
+      expect(botao).toHaveAttribute('href', `/perfumes/${perfume.id}`);
+      expect(botao).not.toHaveAttribute('href', expect.stringContaining('wa.me'));
     });
   });
 

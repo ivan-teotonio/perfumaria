@@ -1,10 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FAMILIA_ROTULOS, formatarPreco, type Perfume } from '@/lib/perfumes';
-import {
-  buildWhatsAppOrderMessage,
-  buildWhatsAppUrl,
-} from '@/lib/whatsapp';
 
 type BestSellerCardProps = {
   perfume: Perfume;
@@ -12,7 +8,6 @@ type BestSellerCardProps = {
 
 export default function BestSellerCard({ perfume }: BestSellerCardProps) {
   const tituloId = `destaque-${perfume.id}`;
-  const whatsappUrl = buildWhatsAppUrl(buildWhatsAppOrderMessage(perfume));
 
   return (
     <article className="destaque-card" aria-labelledby={tituloId}>
@@ -59,20 +54,9 @@ export default function BestSellerCard({ perfume }: BestSellerCardProps) {
         </h3>
         <p className="destaque-card__preco">{formatarPreco(perfume.preco)}</p>
 
-        {whatsappUrl ? (
-          <a
-            className="destaque-card__botao"
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Pedir no WhatsApp
-          </a>
-        ) : (
-          <span className="destaque-card__indisponivel">
-            Pedido pelo WhatsApp indisponível no momento.
-          </span>
-        )}
+        <Link className="destaque-card__botao" href={`/perfumes/${perfume.id}`}>
+          Ver detalhes
+        </Link>
       </div>
     </article>
   );
