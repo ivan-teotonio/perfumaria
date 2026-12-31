@@ -4,7 +4,7 @@ import { render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ProductPage, { generateMetadata, generateStaticParams } from '@/app/perfumes/[id]/page';
 import type { Perfume } from '@/lib/perfumes';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { buildWhatsAppContactUrl, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 const perfumes = JSON.parse(
   readFileSync(resolve(__dirname, '..', 'data', 'perfumes.json'), 'utf-8'),
@@ -20,17 +20,21 @@ afterEach(() => {
 });
 
 describe('helper de WhatsApp', () => {
-  it('monta a URL wa.me com o nome do perfume codificado', () => {
+  it('monta a URL wa.me com o nome do perfume codificado e o código do país', () => {
     expect(buildWhatsAppUrl('Brisa Cítrica')).toBe(
-      'https://wa.me/81987970471?text=Brisa%20C%C3%ADtrica',
+      'https://wa.me/5581987970471?text=Brisa%20C%C3%ADtrica',
     );
     expect(buildWhatsAppUrl('Noite Âmbar')).toBe(
-      'https://wa.me/81987970471?text=Noite%20%C3%82mbar',
+      'https://wa.me/5581987970471?text=Noite%20%C3%82mbar',
     );
+    expect(buildWhatsAppContactUrl()).toBe('https://wa.me/5581987970471');
   });
 
-  it('aceita número com formatação e remove caracteres não numéricos', () => {
+  it('aceita número com formatação e adiciona o código do país a números locais', () => {
     expect(buildWhatsAppUrl('Doce Encanto', '+55 (81) 98797-0471')).toBe(
+      'https://wa.me/5581987970471?text=Doce%20Encanto',
+    );
+    expect(buildWhatsAppUrl('Doce Encanto', '(81) 98797-0471')).toBe(
       'https://wa.me/5581987970471?text=Doce%20Encanto',
     );
   });
@@ -46,6 +50,11 @@ describe('helper de WhatsApp', () => {
     vi.stubEnv('NEXT_PUBLIC_WHATSAPP_NUMERO', '5511999998888');
     expect(buildWhatsAppUrl('Maré Alta')).toBe(
       'https://wa.me/5511999998888?text=Mar%C3%A9%20Alta',
+    );
+
+    vi.stubEnv('NEXT_PUBLIC_WHATSAPP_NUMERO', '(81) 98797-0471');
+    expect(buildWhatsAppUrl('Maré Alta')).toBe(
+      'https://wa.me/5581987970471?text=Mar%C3%A9%20Alta',
     );
 
     vi.stubEnv('NEXT_PUBLIC_WHATSAPP_NUMERO', '');
@@ -75,14 +84,14 @@ describe('página do perfume', () => {
     expect(screen.getByText(perfume.volume)).toBeInTheDocument();
   });
 
-  it('exibe o botão "Pedido no WhatsApp" com o link correto', async () => {
+  it('exibe o botão "Pedir no WhatsApp" com o link correto', async () => {
     const perfume = perfumes[0];
     await renderProduct(perfume.id);
 
-    const botao = screen.getByRole('link', { name: 'Pedido no WhatsApp' });
+    const botao = screen.getByRole('link', { name: 'Pedir no WhatsApp' });
     expect(botao).toHaveAttribute(
       'href',
-      'https://wa.me/81987970471?text=Brisa%20C%C3%ADtrica',
+      'https://wa.me/5581987970471?text=Brisa%20C%C3%ADtrica',
     );
     expect(botao).toHaveAttribute('target', '_blank');
     expect(botao).toHaveAttribute('rel', expect.stringContaining('noopener'));
@@ -101,7 +110,7 @@ describe('página do perfume', () => {
     vi.stubEnv('NEXT_PUBLIC_WHATSAPP_NUMERO', '');
     await renderProduct(perfumes[0].id);
 
-    expect(screen.queryByRole('link', { name: 'Pedido no WhatsApp' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Pedir no WhatsApp' })).not.toBeInTheDocument();
     expect(screen.getByText(/Pedido pelo WhatsApp indisponível no momento/i)).toBeInTheDocument();
   });
 

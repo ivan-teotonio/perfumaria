@@ -74,7 +74,7 @@ describe('home redesenhada', () => {
       const botao = within(card).getByRole('link', { name: 'Pedir no WhatsApp' });
       expect(botao).toHaveAttribute(
         'href',
-        `https://wa.me/81987970471?text=${encodeURIComponent(perfume.nome)}`,
+        `https://wa.me/5581987970471?text=${encodeURIComponent(perfume.nome)}`,
       );
       expect(botao).toHaveAttribute('target', '_blank');
     });

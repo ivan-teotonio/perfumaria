@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import PerfumeCard from '@/components/PerfumeCard';
 import { FAMILIA_ROTULOS, perfumes } from '@/lib/perfumes';
 
@@ -46,12 +47,17 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
         Conheça os perfumes disponíveis e fale com a loja pelo WhatsApp para fazer seu pedido.
       </p>
 
-      {busca && (
-        <p className="catalog__resultado" role="status">
-          {perfumesFiltrados.length === 1
-            ? `1 perfume encontrado para “${busca}”.`
-            : `${perfumesFiltrados.length} perfumes encontrados para “${busca}”.`}
-        </p>
+      {busca && perfumesFiltrados.length > 0 && (
+        <div className="catalog__busca" role="status">
+          <span>
+            {perfumesFiltrados.length === 1
+              ? `1 perfume encontrado para “${busca}”.`
+              : `${perfumesFiltrados.length} perfumes encontrados para “${busca}”.`}
+          </span>
+          <Link href="/catalogo" className="catalog__limpar">
+            Limpar busca
+          </Link>
+        </div>
       )}
 
       {perfumesFiltrados.length > 0 ? (
@@ -61,9 +67,14 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
           ))}
         </div>
       ) : (
-        <p className="catalog__vazio">
-          Nenhum perfume encontrado para “{busca}”. Tente buscar por outro nome, família ou nota.
-        </p>
+        <div className="catalog__vazio" role="status">
+          <p>
+            Nenhum perfume encontrado para “{busca}”. Tente buscar por outro nome, família ou nota.
+          </p>
+          <Link href="/catalogo" className="catalog__limpar">
+            Ver catálogo completo
+          </Link>
+        </div>
       )}
     </section>
   );

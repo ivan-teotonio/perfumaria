@@ -50,7 +50,7 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
             src={perfume.imagem}
             alt={perfume.nome}
             width={640}
-            height={640}
+            height={800}
             unoptimized
             className="product__imagem"
           />
@@ -66,6 +66,7 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
 
         <div className="product__info">
           <h1 className="product__nome">{perfume.nome}</h1>
+          <p className="product__preco">{formatarPreco(perfume.preco)}</p>
 
           <dl className="product__fichas">
             <div>
@@ -83,10 +84,6 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
             <div>
               <dt>Volume</dt>
               <dd>{perfume.volume}</dd>
-            </div>
-            <div>
-              <dt>Preço</dt>
-              <dd>{formatarPreco(perfume.preco)}</dd>
             </div>
           </dl>
 
@@ -117,7 +114,7 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Pedido no WhatsApp
+              Pedir no WhatsApp
             </a>
           ) : (
             <p className="product__whatsapp-indisponivel" role="status">

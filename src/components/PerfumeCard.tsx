@@ -23,7 +23,7 @@ export default function PerfumeCard({ perfume }: PerfumeCardProps) {
             src={perfume.imagem}
             alt={perfume.nome}
             width={640}
-            height={640}
+            height={800}
             unoptimized
             className="perfume-card__imagem"
           />
@@ -41,6 +41,7 @@ export default function PerfumeCard({ perfume }: PerfumeCardProps) {
           <h2 id={tituloId} className="perfume-card__nome">
             {perfume.nome}
           </h2>
+          <p className="perfume-card__preco">{formatarPreco(perfume.preco)}</p>
 
           <dl className="perfume-card__fichas">
             <div>
@@ -58,10 +59,6 @@ export default function PerfumeCard({ perfume }: PerfumeCardProps) {
             <div>
               <dt>Volume</dt>
               <dd>{perfume.volume}</dd>
-            </div>
-            <div>
-              <dt>Preço</dt>
-              <dd>{formatarPreco(perfume.preco)}</dd>
             </div>
           </dl>
 
@@ -81,6 +78,10 @@ export default function PerfumeCard({ perfume }: PerfumeCardProps) {
               <dd>{perfume.notas.fundo}</dd>
             </div>
           </dl>
+
+          <span className="perfume-card__ver">
+            Ver detalhes <span aria-hidden="true">→</span>
+          </span>
         </div>
       </Link>
     </article>
