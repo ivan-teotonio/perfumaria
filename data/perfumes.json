@@ -12,7 +12,9 @@
       "fundo": "Almíscar branco e cedro leve"
     },
     "volume": "100 ml",
-    "imagem": null
+    "preco": 189.9,
+    "maisVendido": true,
+    "imagem": "/images/perfumes/brisa-citrica.jpg"
   },
   {
     "id": "jardim-de-maio",
@@ -27,7 +29,9 @@
       "fundo": "Almíscar suave e cedro"
     },
     "volume": "100 ml",
-    "imagem": null
+    "preco": 219.9,
+    "maisVendido": true,
+    "imagem": "/images/perfumes/jardim-de-maio.jpg"
   },
   {
     "id": "madeira-serena",
@@ -42,7 +46,9 @@
       "fundo": "Vetiver e âmbar"
     },
     "volume": "100 ml",
-    "imagem": null
+    "preco": 249.9,
+    "maisVendido": false,
+    "imagem": "/images/perfumes/madeira-serena.jpg"
   },
   {
     "id": "noite-ambar",
@@ -57,7 +63,9 @@
       "fundo": "Baunilha e patchouli"
     },
     "volume": "100 ml",
-    "imagem": null
+    "preco": 329.9,
+    "maisVendido": true,
+    "imagem": "/images/perfumes/noite-ambar.jpg"
   },
   {
     "id": "doce-encanto",
@@ -72,7 +80,9 @@
       "fundo": "Fava tonka e almíscar"
     },
     "volume": "100 ml",
-    "imagem": null
+    "preco": 279.9,
+    "maisVendido": true,
+    "imagem": "/images/perfumes/doce-encanto.jpg"
   },
   {
     "id": "mare-alta",
@@ -87,6 +97,8 @@
       "fundo": "Madeira flutuante e almíscar"
     },
     "volume": "100 ml",
-    "imagem": null
+    "preco": 199.9,
+    "maisVendido": false,
+    "imagem": "/images/perfumes/mare-alta.jpg"
   }
 ]

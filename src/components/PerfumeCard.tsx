@@ -4,6 +4,7 @@ import {
   FAMILIA_ROTULOS,
   INTENSIDADE_ROTULOS,
   OCASIAO_ROTULOS,
+  formatarPreco,
   type Perfume,
 } from '@/lib/perfumes';
 
@@ -53,6 +54,14 @@ export default function PerfumeCard({ perfume }: PerfumeCardProps) {
             <div>
               <dt>Intensidade</dt>
               <dd>{INTENSIDADE_ROTULOS[perfume.intensidade]}</dd>
+            </div>
+            <div>
+              <dt>Volume</dt>
+              <dd>{perfume.volume}</dd>
+            </div>
+            <div>
+              <dt>Preço</dt>
+              <dd>{formatarPreco(perfume.preco)}</dd>
             </div>
           </dl>
 

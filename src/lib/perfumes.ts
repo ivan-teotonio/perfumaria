@@ -17,8 +17,21 @@ export type Perfume = {
     fundo: string;
   };
   volume: string;
+  /** Preço provisório de demonstração, em reais. */
+  preco: number;
+  /** Marcação provisória de demonstração para a home. */
+  maisVendido: boolean;
   imagem: string | null;
 };
+
+const FORMATADOR_PRECO = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+});
+
+export function formatarPreco(preco: number): string {
+  return FORMATADOR_PRECO.format(preco);
+}
 
 export const FAMILIA_ROTULOS: Record<Familia, string> = {
   citrico: 'Cítrico',

@@ -6,6 +6,7 @@ import {
   FAMILIA_ROTULOS,
   INTENSIDADE_ROTULOS,
   OCASIAO_ROTULOS,
+  formatarPreco,
   perfumes,
 } from '@/lib/perfumes';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -39,7 +40,7 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
 
   return (
     <article className="product">
-      <Link href="/" className="product__voltar">
+      <Link href="/catalogo" className="product__voltar">
         ← Voltar ao catálogo
       </Link>
 
@@ -82,6 +83,10 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
             <div>
               <dt>Volume</dt>
               <dd>{perfume.volume}</dd>
+            </div>
+            <div>
+              <dt>Preço</dt>
+              <dd>{formatarPreco(perfume.preco)}</dd>
             </div>
           </dl>
 
