@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { enviarMensagemWhatsApp } from '@/lib/whatsapp';
 
 // Validar modo de inscrição e token
 export function GET(request: NextRequest) {
@@ -18,52 +19,26 @@ export function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const payload = await request.json();
 
-  // Log do payload para debugging
-  console.log('📩 Webhook WhatsApp recebido:', JSON.stringify(payload, null, 2));
+  // Verificar estrutura do payload de mensagens
+  const entry = payload.entry?.[0]?.changes?.[0]?.value;
 
-  // TODO: Aqui seria processado o evento (mensagens, status, etc.)
+  if (entry && entry.messages?.[0]?.type === 'text') {
+    const message = entry.messages[0];
+    const from = message.from;
+    const textBody = message.text.body;
+
+    // Resposta automática simples
+    const resposta = `Olá! Recebi sua mensagem: "${textBody}". Entraremos em contato em breve.`;
+
+    try {
+      await enviarMensagemWhatsApp(from, resposta);
+    } catch (error) {
+      console.error('Erro ao enviar resposta automática:', error);
+    }
+  } else {
+    // Payload de status ou outro tipo de evento — apenas log
+    console.log('📩 Webhook WhatsApp recebido (não é mensagem de texto):', JSON.stringify(payload, null, 2));
+  }
 
   return new NextResponse('EVENT_RECEIVED', { status: 200 });
 }
-
-/**
- * Envia uma mensagem pela WhatsApp Cloud API
- * @param to Número de telefone no formato internacional (ex: "5581987970471")
- * @param message Texto da mensagem
- * @returns Resposta da API
- */
-export async function enviarMensagemWhatsApp(
-  to: string,
-  message: string
-): Promise<Response> {
-  const phoneNumberId = process.env.PHONE_NUMBER_ID;
-  const token = process.env.WHATSAPP_TOKEN;
-
-  if (!phoneNumberId || !token) {
-    throw new Error('Variáveis de ambiente PHONE_NUMBER_ID ou WHATSAPP_TOKEN não definidas');
-  }
-
-  const url = `https://graph.facebook.com/v25.0/${phoneNumberId}/messages`;
-
-  const body = {
-    messaging_product: 'whatsapp',
-    to,
-    type: 'text',
-    text: {
-      body: message,
-    },
-  };
-
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(body),
-  });
-
-  return response;
-}
-
-

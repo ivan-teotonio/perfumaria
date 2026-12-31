@@ -38,6 +38,47 @@ export function buildWhatsAppContactUrl(numero?: string | null): string | null {
   return digitos ? `https://wa.me/${digitos}` : null;
 }
 
+/**
+ * Envia uma mensagem pela WhatsApp Cloud API
+ * @param to Número de telefone no formato internacional (ex: "5581987970471")
+ * @param message Texto da mensagem
+ * @returns Resposta da API
+ */
+export async function enviarMensagemWhatsApp(
+  to: string,
+  message: string
+): Promise<Response> {
+  const phoneNumberId = process.env.PHONE_NUMBER_ID;
+  const token = process.env.WHATSAPP_TOKEN;
+
+  if (!phoneNumberId || !token) {
+    throw new Error('Variáveis de ambiente PHONE_NUMBER_ID ou WHATSAPP_TOKEN não definidas');
+  }
+
+  const url = `https://graph.facebook.com/v25.0/${phoneNumberId}/messages`;
+
+  const body = {
+    messaging_product: 'whatsapp',
+    to,
+    type: 'text',
+    text: {
+      body: message,
+    },
+  };
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(body),
+  });
+
+  return response;
+}
+
+/** Formata um número para o formato de moeda BRL sem o símbolo ¢. */
 function formatarValor(valor: number): string {
   return formatarPreco(valor).replace(/\u00a0/g, ' ');
 }
